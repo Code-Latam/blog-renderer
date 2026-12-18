@@ -67,8 +67,33 @@ export default async function ArticlePage({ params }: PageProps) {
     day: 'numeric',
   });
 
+  // JSON-LD structured data for rich results (BlogPosting).
+  // dateModified is only emitted when the article actually has one.
+  const jsonLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedAt,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `/${slug}`,
+    },
+    articleSection: article.seo?.keywords?.slice(0, 5) || undefined,
+  };
+  if (article.featuredImage) {
+    jsonLd.image = article.featuredImage;
+  }
+  if (article.updatedAt) {
+    jsonLd.dateModified = article.updatedAt;
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <BlogLayout blogTitle={article.title} clientId={clientId}>
         <div className="mm-article-container">
           <Link href={`/${clientId}`} className="mm-back-button">

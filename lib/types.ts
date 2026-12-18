@@ -7,6 +7,7 @@ export interface Article {
   featuredImage: string | null;
   featuredImageAttribution: string | null;
   publishedAt: string;
+  updatedAt?: string;
   readTime: number;
   seo?: {
     metaTitle?: string;

@@ -99,13 +99,13 @@ export async function fetchArticle(clientId: string, slug: string): Promise<Arti
 }
 
 export async function fetchRandomArticles(
-  clientId: string, 
-  excludeSlug: string, 
+  clientId: string,
+  excludeSlug: string,
   limit: number = 10
 ): Promise<Article[]> {
   try {
-    const url = `${API_BASE}/blog/ssr/articles?clientId=${clientId}&random=true&excludeSlug=${excludeSlug}&limit=${limit}`;
-    
+    const url = `${API_BASE}/blog/ssr/related?clientId=${clientId}&slug=${excludeSlug}&limit=${limit}`;
+
     const response = await fetch(url, {
       headers: {
         'X-Service-API-Key': SERVICE_API_KEY!,
@@ -118,7 +118,7 @@ export async function fetchRandomArticles(
     const data = await response.json();
     return data.articles || [];
   } catch (error) {
-    console.error(`Failed to fetch random articles:`, error);
+    console.error(`Failed to fetch related articles:`, error);
     return [];
   }
 }
