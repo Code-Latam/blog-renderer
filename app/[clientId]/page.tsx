@@ -18,23 +18,25 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { clientId } = params;
-  
+
   try {
     const client = await getClientById(clientId);
-    
+
     return {
       title: client?.blog?.title || 'Blog',
-      description: `Read Startup articles dealing with AI, LinkedIn outreach automation, and sales technology. Learn how to book more sales meetings and grow your business with the latest tools and strategies from ${client?.name}|| 'our blog'}`,
+      description: `Read the latest articles from ${client?.name || 'our blog'} — AI, LinkedIn outreach automation, and sales technology. Learn how to book more sales meetings and grow your business.`,
+      // Relative canonical resolves against the requesting host → clean
+      // https://{host}/ on every client domain (was `/${clientId}` ObjectId path).
       alternates: {
-          canonical: `/${clientId}`,  // ← ADD THIS LINE
-        },
+        canonical: '/',
+      },
     };
   } catch (error) {
     return {
       title: 'Blog',
       description: 'Read our latest articles',
       alternates: {
-        canonical: `/${clientId}`,  // ← ADD THIS LINE
+        canonical: '/',
       },
     };
   }

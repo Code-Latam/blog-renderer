@@ -17,13 +17,13 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { clientId, slug } = params;
   const article = await fetchArticle(clientId, slug);
-  
+
   if (!article) {
     return {
       title: 'Article Not Found',
     };
   }
-  
+
   return {
     title: article.title,
     description: article.excerpt,
@@ -40,9 +40,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: article.excerpt,
       images: article.featuredImage ? [article.featuredImage] : [],
     },
-     alternates: {
-      canonical: `/${clientId}/${slug}`,
-      },
+    // Relative canonical: resolves against the requesting host, giving the
+    // clean absolute URL https://{host}/{slug} on every client domain.
+    // (Previously `/${clientId}/${slug}` — the internal ObjectId path — which
+    // mismatched the public URL and caused GSC "alternate page" reports.)
+    alternates: {
+      canonical: `/${slug}`,
+    },
   };
 }
 
